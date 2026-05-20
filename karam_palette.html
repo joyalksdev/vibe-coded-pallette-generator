@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>കരം — Brand Colour System · Kripa Charitable Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #125252;
+    --brand-deep: #0C3B3B;
+    --brand-mid: #1A6E6E;
+    --brand-bright: #0d9488;
+    --brand-pale: #E6F2F2;
+    --brand-light: #C2DEDE;
+    --gold: #C8922A;
+    --gold-lt: #E5B04A;
+    --gold-pale: #FBF0D9;
+    --bg: #F5F9F9;
+    --bg-white: #FDFEFE;
+    --bg-dark: #071E1E;
+    --ink: #0E2A2A;
+    --ink-mid: #4A6868;
+    --ink-soft: #7A9898;
+    --sand: #E2EDED;
+    --ui-bg: #F0F4F3;
+    --toast: #0E2A2A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #EDF4F3;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--brand-deep);
+    padding: 48px 64px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: 'കരം';
+    position: absolute;
+    right: -20px; top: -30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 220px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .header-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--brand-bright);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: #EDF4F3;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+  header p {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--brand-light);
+    font-weight: 300;
+    letter-spacing: 0.2px;
+    max-width: 480px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .header-chip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--brand-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    margin-top: 52px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--brand-bright);
+    font-style: italic;
+    min-width: 24px;
+  }
+  .section-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--sand), transparent);
+  }
+
+  /* ── PALETTE STRIP ── */
+  .palette-strip {
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(12,59,59,0.10);
+    margin-bottom: 32px;
+    height: 80px;
+  }
+  .strip-swatch {
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+    transition: flex 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .strip-swatch:hover { flex: 2.5; }
+  .strip-swatch .strip-label {
+    position: absolute;
+    bottom: 8px; left: 10px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .strip-swatch:hover .strip-label { opacity: 1; }
+
+  /* ── SWATCH GRID ── */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .swatch-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(12,59,59,0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: white;
+  }
+  .swatch-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(12,59,59,0.15);
+  }
+  .swatch-block {
+    height: 96px;
+    position: relative;
+  }
+  .swatch-block::after {
+    content: '⊕';
+    position: absolute;
+    right: 10px; top: 10px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.4);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .swatch-card:hover .swatch-block::after { opacity: 1; }
+  .swatch-info {
+    padding: 10px 12px 12px;
+    background: #fff;
+  }
+  .swatch-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .swatch-hex {
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--ink-mid);
+    letter-spacing: 0.5px;
+  }
+  .swatch-rgb {
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    letter-spacing: 0.2px;
+  }
+
+  /* ── WIDE SWATCH (for main brand) ── */
+  .swatch-wide {
+    grid-column: span 2;
+  }
+  .swatch-wide .swatch-block {
+    height: 120px;
+  }
+
+  /* ── USAGE TAG ── */
+  .usage-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-top: 6px;
+    background: var(--ui-bg);
+    color: var(--ink-mid);
+  }
+
+  /* ── COMBO SECTION ── */
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .combo-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(12,59,59,0.09);
+    transition: transform 0.2s;
+  }
+  .combo-card:hover { transform: translateY(-2px); }
+  .combo-preview {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
+  .combo-preview-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .combo-preview-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+  .combo-meta {
+    background: #fff;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .combo-label { font-size: 11px; font-weight: 500; color: var(--ink); }
+  .combo-dots { display: flex; gap: 6px; }
+  .combo-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
+
+  /* ── TYPOGRAPHY PREVIEW ── */
+  .type-preview {
+    background: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow: 0 2px 16px rgba(12,59,59,0.07);
+    margin-bottom: 14px;
+  }
+  .type-preview.dark {
+    background: var(--bg-dark);
+  }
+
+  /* ── COPY TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #EDF4F3;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 10px 22px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 10000;
+    font-family: 'DM Sans', sans-serif;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── SEARCH BAR ── */
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--sand);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--brand); }
+  .filter-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--sand);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--brand);
+    color: white;
+    border-color: var(--brand);
+  }
+
+  /* ── CSS EXPORT PANEL ── */
+  .export-panel {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 8px;
+    position: relative;
+  }
+  .export-panel pre {
+    font-family: 'DM Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 11.5px;
+    color: #a8d8c8;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .export-panel .comment { color: #4a6a5a; }
+  .export-panel .prop { color: #7ac8b0; }
+  .export-panel .val { color: #e5b04a; }
+  .copy-all-btn {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #a8d8c8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .copy-all-btn:hover { background: rgba(255,255,255,0.14); }
+
+  @media (max-width: 700px) {
+    header { padding: 32px 24px 28px; }
+    header h1 { font-size: 36px; }
+    main { padding: 32px 18px 60px; }
+    .swatch-wide { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Brand Colour System · v1.0</div>
+  <h1>കരം<br><em>Colour Language</em></h1>
+  <p>A complete typographic and chromatic identity for Kripa Charitable Trust's literary magazine — built around humanity, care, and Kerala's living landscape.</p>
+  <div class="header-meta">
+    <div class="header-chip">Brand #125252</div>
+    <div class="header-chip">8 Palettes · 48 Colours</div>
+    <div class="header-chip">Click any swatch to copy HEX</div>
+    <div class="header-chip">Kripa Charitable Trust</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- SEARCH + FILTER -->
+  <div class="search-bar" style="margin-top:36px;">
+    <input class="search-input" type="text" placeholder="Search colour name or HEX..." id="searchInput" oninput="filterSwatches()">
+    <button class="filter-btn active" onclick="filterGroup(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterGroup(this,'brand')">Brand Teal</button>
+    <button class="filter-btn" onclick="filterGroup(this,'gold')">Gold</button>
+    <button class="filter-btn" onclick="filterGroup(this,'earth')">Earth</button>
+    <button class="filter-btn" onclick="filterGroup(this,'poetry')">Poetry</button>
+    <button class="filter-btn" onclick="filterGroup(this,'neutral')">Neutral</button>
+    <button class="filter-btn" onclick="filterGroup(this,'art')">Art</button>
+  </div>
+
+  <!-- ① BRAND TEAL -->
+  <div class="section-label" data-group="brand">
+    <span class="section-num">01</span>
+    <span class="section-title">Brand Teal — Primary Identity</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="palette-strip" data-group="brand">
+    <div class="strip-swatch" style="background:#071E1E"><span class="strip-label" style="color:#4a8a8a">Abyss</span></div>
+    <div class="strip-swatch" style="background:#0C3B3B"><span class="strip-label" style="color:#7ababa">Deep</span></div>
+    <div class="strip-swatch" style="background:#125252"><span class="strip-label" style="color:#c2dede">Brand</span></div>
+    <div class="strip-swatch" style="background:#1A6E6E"><span class="strip-label" style="color:#e6f2f2">Mid</span></div>
+    <div class="strip-swatch" style="background:#0d9488"><span class="strip-label" style="color:#e6f9f7">Bright</span></div>
+    <div class="strip-swatch" style="background:#5EB8B0"><span class="strip-label" style="color:#0c3b3b">Mist</span></div>
+    <div class="strip-swatch" style="background:#C2DEDE"><span class="strip-label" style="color:#0c3b3b">Light</span></div>
+    <div class="strip-swatch" style="background:#E6F2F2"><span class="strip-label" style="color:#125252">Pale</span></div>
+  </div>
+
+  <div class="swatch-grid" data-group="brand">
+    <div class="swatch-card swatch-wide" onclick="copyHex('#125252')">
+      <div class="swatch-block" style="background:#125252"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Brand Teal ★</div>
+        <div class="swatch-hex">#125252</div>
+        <div class="swatch-rgb">RGB 18 · 82 · 82</div>
+        <span class="usage-tag">Primary Brand</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#071E1E')">
+      <div class="swatch-block" style="background:#071E1E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Abyss</div>
+        <div class="swatch-hex">#071E1E</div>
+        <div class="swatch-rgb">RGB 7 · 30 · 30</div>
+        <span class="usage-tag">Dark BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#0C3B3B')">
+      <div class="swatch-block" style="background:#0C3B3B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Deep</div>
+        <div class="swatch-hex">#0C3B3B</div>
+        <div class="swatch-rgb">RGB 12 · 59 · 59</div>
+        <span class="usage-tag">Header / Footer</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#1A6E6E')">
+      <div class="swatch-block" style="background:#1A6E6E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Mid</div>
+        <div class="swatch-hex">#1A6E6E</div>
+        <div class="swatch-rgb">RGB 26 · 110 · 110</div>
+        <span class="usage-tag">Buttons / Links</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#0d9488')">
+      <div class="swatch-block" style="background:#0d9488"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Bright</div>
+        <div class="swatch-hex">#0d9488</div>
+        <div class="swatch-rgb">RGB 13 · 148 · 136</div>
+        <span class="usage-tag">CTA / Accent</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#5EB8B0')">
+      <div class="swatch-block" style="background:#5EB8B0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Mist</div>
+        <div class="swatch-hex">#5EB8B0</div>
+        <div class="swatch-rgb">RGB 94 · 184 · 176</div>
+        <span class="usage-tag">Illustration</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#C2DEDE')">
+      <div class="swatch-block" style="background:#C2DEDE"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Light</div>
+        <div class="swatch-hex">#C2DEDE</div>
+        <div class="swatch-rgb">RGB 194 · 222 · 222</div>
+        <span class="usage-tag">Borders</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#E6F2F2')">
+      <div class="swatch-block" style="background:#E6F2F2"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teal Pale</div>
+        <div class="swatch-hex">#E6F2F2</div>
+        <div class="swatch-rgb">RGB 230 · 242 · 242</div>
+        <span class="usage-tag">Page BG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② GOLD -->
+  <div class="section-label" data-group="gold">
+    <span class="section-num">02</span>
+    <span class="section-title">Complementary Gold — Warmth & Dignity</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="palette-strip" data-group="gold">
+    <div class="strip-swatch" style="background:#7A4E10"><span class="strip-label" style="color:#e5b04a">Amber Dark</span></div>
+    <div class="strip-swatch" style="background:#A3701C"><span class="strip-label" style="color:#fbe6aa">Ochre</span></div>
+    <div class="strip-swatch" style="background:#C8922A"><span class="strip-label" style="color:#fbe6aa">Gold</span></div>
+    <div class="strip-swatch" style="background:#E5B04A"><span class="strip-label" style="color:#7a4e10">Gold Lt</span></div>
+    <div class="strip-swatch" style="background:#F5CE7A"><span class="strip-label" style="color:#7a4e10">Saffron</span></div>
+    <div class="strip-swatch" style="background:#FAE3A8"><span class="strip-label" style="color:#7a4e10">Honey</span></div>
+    <div class="strip-swatch" style="background:#FBF0D9"><span class="strip-label" style="color:#a3701c">Gold Pale</span></div>
+  </div>
+
+  <div class="swatch-grid" data-group="gold">
+    <div class="swatch-card" onclick="copyHex('#7A4E10')">
+      <div class="swatch-block" style="background:#7A4E10"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Amber Dark</div>
+        <div class="swatch-hex">#7A4E10</div>
+        <div class="swatch-rgb">RGB 122 · 78 · 16</div>
+        <span class="usage-tag">Drop Caps</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#A3701C')">
+      <div class="swatch-block" style="background:#A3701C"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ochre</div>
+        <div class="swatch-hex">#A3701C</div>
+        <div class="swatch-rgb">RGB 163 · 112 · 28</div>
+        <span class="usage-tag">Pull Quotes</span>
+      </div>
+    </div>
+    <div class="swatch-card swatch-wide" onclick="copyHex('#C8922A')">
+      <div class="swatch-block" style="background:#C8922A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gold ★</div>
+        <div class="swatch-hex">#C8922A</div>
+        <div class="swatch-rgb">RGB 200 · 146 · 42</div>
+        <span class="usage-tag">Primary Accent</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#E5B04A')">
+      <div class="swatch-block" style="background:#E5B04A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gold Light</div>
+        <div class="swatch-hex">#E5B04A</div>
+        <div class="swatch-rgb">RGB 229 · 176 · 74</div>
+        <span class="usage-tag">Highlights</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#F5CE7A')">
+      <div class="swatch-block" style="background:#F5CE7A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Saffron</div>
+        <div class="swatch-hex">#F5CE7A</div>
+        <div class="swatch-rgb">RGB 245 · 206 · 122</div>
+        <span class="usage-tag">Poetry Pages</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#FAE3A8')">
+      <div class="swatch-block" style="background:#FAE3A8"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Honey</div>
+        <div class="swatch-hex">#FAE3A8</div>
+        <div class="swatch-rgb">RGB 250 · 227 · 168</div>
+        <span class="usage-tag">Tinted BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#FBF0D9')">
+      <div class="swatch-block" style="background:#FBF0D9"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gold Pale</div>
+        <div class="swatch-hex">#FBF0D9</div>
+        <div class="swatch-rgb">RGB 251 · 240 · 217</div>
+        <span class="usage-tag">Article BG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ EARTH -->
+  <div class="section-label" data-group="earth">
+    <span class="section-num">03</span>
+    <span class="section-title">Earth & Kerala Landscape</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="palette-strip" data-group="earth">
+    <div class="strip-swatch" style="background:#2D1B0E"><span class="strip-label" style="color:#c8922a">Dark Soil</span></div>
+    <div class="strip-swatch" style="background:#5C3A1E"><span class="strip-label" style="color:#e5b04a">Bark</span></div>
+    <div class="strip-swatch" style="background:#8B5E3C"><span class="strip-label" style="color:#fbf0d9">Terracotta</span></div>
+    <div class="strip-swatch" style="background:#B87A4A"><span class="strip-label" style="color:#fbf0d9">Kerala Path</span></div>
+    <div class="strip-swatch" style="background:#D4A574"><span class="strip-label" style="color:#5c3a1e">Sand</span></div>
+    <div class="strip-swatch" style="background:#3D5A2E"><span class="strip-label" style="color:#e6f2f2">Forest</span></div>
+    <div class="strip-swatch" style="background:#5A8040"><span class="strip-label" style="color:#e6f2f2">Leaf</span></div>
+    <div class="strip-swatch" style="background:#A8C882"><span class="strip-label" style="color:#2d3a1e">Grass</span></div>
+  </div>
+
+  <div class="swatch-grid" data-group="earth">
+    <div class="swatch-card" onclick="copyHex('#2D1B0E')">
+      <div class="swatch-block" style="background:#2D1B0E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dark Soil</div>
+        <div class="swatch-hex">#2D1B0E</div>
+        <div class="swatch-rgb">RGB 45 · 27 · 14</div>
+        <span class="usage-tag">Art Pages</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#5C3A1E')">
+      <div class="swatch-block" style="background:#5C3A1E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bark</div>
+        <div class="swatch-hex">#5C3A1E</div>
+        <div class="swatch-rgb">RGB 92 · 58 · 30</div>
+        <span class="usage-tag">Borders</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#8B5E3C')">
+      <div class="swatch-block" style="background:#8B5E3C"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Terracotta</div>
+        <div class="swatch-hex">#8B5E3C</div>
+        <div class="swatch-rgb">RGB 139 · 94 · 60</div>
+        <span class="usage-tag">Warmth Accent</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#B87A4A')">
+      <div class="swatch-block" style="background:#B87A4A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Kerala Path</div>
+        <div class="swatch-hex">#B87A4A</div>
+        <div class="swatch-rgb">RGB 184 · 122 · 74</div>
+        <span class="usage-tag">Illustration</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#D4A574')">
+      <div class="swatch-block" style="background:#D4A574"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Sand Dune</div>
+        <div class="swatch-hex">#D4A574</div>
+        <div class="swatch-rgb">RGB 212 · 165 · 116</div>
+        <span class="usage-tag">Soft Accent</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#3D5A2E')">
+      <div class="swatch-block" style="background:#3D5A2E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Forest Deep</div>
+        <div class="swatch-hex">#3D5A2E</div>
+        <div class="swatch-rgb">RGB 61 · 90 · 46</div>
+        <span class="usage-tag">Cover BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#5A8040')">
+      <div class="swatch-block" style="background:#5A8040"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Leaf Green</div>
+        <div class="swatch-hex">#5A8040</div>
+        <div class="swatch-rgb">RGB 90 · 128 · 64</div>
+        <span class="usage-tag">Ornaments</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#A8C882')">
+      <div class="swatch-block" style="background:#A8C882"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Grass Light</div>
+        <div class="swatch-hex">#A8C882</div>
+        <div class="swatch-rgb">RGB 168 · 200 · 130</div>
+        <span class="usage-tag">Hope Motif</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ POETRY & EMOTION -->
+  <div class="section-label" data-group="poetry">
+    <span class="section-num">04</span>
+    <span class="section-title">Poetry & Emotion</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="palette-strip" data-group="poetry">
+    <div class="strip-swatch" style="background:#3B1A2E"><span class="strip-label" style="color:#e8b4d0">Night</span></div>
+    <div class="strip-swatch" style="background:#6B2D52"><span class="strip-label" style="color:#e8b4d0">Dusk</span></div>
+    <div class="strip-swatch" style="background:#C0527A"><span class="strip-label" style="color:#fbe8f0">Rose</span></div>
+    <div class="strip-swatch" style="background:#E8A0B4"><span class="strip-label" style="color:#6b2d52">Petal</span></div>
+    <div class="strip-swatch" style="background:#F5D4DE"><span class="strip-label" style="color:#6b2d52">Blush</span></div>
+    <div class="strip-swatch" style="background:#4A2060"><span class="strip-label" style="color:#d8c0f0">Violet</span></div>
+    <div class="strip-swatch" style="background:#9070C0"><span class="strip-label" style="color:#f0e8ff">Iris</span></div>
+    <div class="strip-swatch" style="background:#D8C8F0"><span class="strip-label" style="color:#4a2060">Lavender</span></div>
+  </div>
+
+  <div class="swatch-grid" data-group="poetry">
+    <div class="swatch-card" onclick="copyHex('#3B1A2E')">
+      <div class="swatch-block" style="background:#3B1A2E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Night Bloom</div>
+        <div class="swatch-hex">#3B1A2E</div>
+        <div class="swatch-rgb">RGB 59 · 26 · 46</div>
+        <span class="usage-tag">Poetry Dark</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#6B2D52')">
+      <div class="swatch-block" style="background:#6B2D52"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dusk Rose</div>
+        <div class="swatch-hex">#6B2D52</div>
+        <div class="swatch-rgb">RGB 107 · 45 · 82</div>
+        <span class="usage-tag">Section Title</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#C0527A')">
+      <div class="swatch-block" style="background:#C0527A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Rose</div>
+        <div class="swatch-hex">#C0527A</div>
+        <div class="swatch-rgb">RGB 192 · 82 · 122</div>
+        <span class="usage-tag">Pull Quote</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#E8A0B4')">
+      <div class="swatch-block" style="background:#E8A0B4"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Petal</div>
+        <div class="swatch-hex">#E8A0B4</div>
+        <div class="swatch-rgb">RGB 232 · 160 · 180</div>
+        <span class="usage-tag">Soft Accent</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#F5D4DE')">
+      <div class="swatch-block" style="background:#F5D4DE"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Blush</div>
+        <div class="swatch-hex">#F5D4DE</div>
+        <div class="swatch-rgb">RGB 245 · 212 · 222</div>
+        <span class="usage-tag">Poetry BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#4A2060')">
+      <div class="swatch-block" style="background:#4A2060"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Violet Deep</div>
+        <div class="swatch-hex">#4A2060</div>
+        <div class="swatch-rgb">RGB 74 · 32 · 96</div>
+        <span class="usage-tag">Night Poetry</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#9070C0')">
+      <div class="swatch-block" style="background:#9070C0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Iris</div>
+        <div class="swatch-hex">#9070C0</div>
+        <div class="swatch-rgb">RGB 144 · 112 · 192</div>
+        <span class="usage-tag">Ornament</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#D8C8F0')">
+      <div class="swatch-block" style="background:#D8C8F0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Lavender</div>
+        <div class="swatch-hex">#D8C8F0</div>
+        <div class="swatch-rgb">RGB 216 · 200 · 240</div>
+        <span class="usage-tag">Verse BG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ ART & ILLUSTRATION -->
+  <div class="section-label" data-group="art">
+    <span class="section-num">05</span>
+    <span class="section-title">Art & Illustration Palette</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="swatch-grid" data-group="art">
+    <div class="swatch-card" onclick="copyHex('#D45A2A')">
+      <div class="swatch-block" style="background:#D45A2A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Vermillion</div>
+        <div class="swatch-hex">#D45A2A</div>
+        <div class="swatch-rgb">RGB 212 · 90 · 42</div>
+        <span class="usage-tag">Bold Art</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#F0A060')">
+      <div class="swatch-block" style="background:#F0A060"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Marigold</div>
+        <div class="swatch-hex">#F0A060</div>
+        <div class="swatch-rgb">RGB 240 · 160 · 96</div>
+        <span class="usage-tag">Festival</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#2A6090')">
+      <div class="swatch-block" style="background:#2A6090"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Monsoon Blue</div>
+        <div class="swatch-hex">#2A6090</div>
+        <div class="swatch-rgb">RGB 42 · 96 · 144</div>
+        <span class="usage-tag">Essay BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#60A8C8')">
+      <div class="swatch-block" style="background:#60A8C8"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Sky Kerala</div>
+        <div class="swatch-hex">#60A8C8</div>
+        <div class="swatch-rgb">RGB 96 · 168 · 200</div>
+        <span class="usage-tag">Illustration</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#E8D080')">
+      <div class="swatch-block" style="background:#E8D080"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Paddy Gold</div>
+        <div class="swatch-hex">#E8D080</div>
+        <div class="swatch-rgb">RGB 232 · 208 · 128</div>
+        <span class="usage-tag">Harvest</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#A04840')">
+      <div class="swatch-block" style="background:#A04840"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Kumkum</div>
+        <div class="swatch-hex">#A04840</div>
+        <div class="swatch-rgb">RGB 160 · 72 · 64</div>
+        <span class="usage-tag">Ritual Art</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#204830')">
+      <div class="swatch-block" style="background:#204830"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Jungle</div>
+        <div class="swatch-hex">#204830</div>
+        <div class="swatch-rgb">RGB 32 · 72 · 48</div>
+        <span class="usage-tag">Nature Art</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#F8E8C0')">
+      <div class="swatch-block" style="background:#F8E8C0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Parchment</div>
+        <div class="swatch-hex">#F8E8C0</div>
+        <div class="swatch-rgb">RGB 248 · 232 · 192</div>
+        <span class="usage-tag">Manuscript</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ NEUTRAL & TYPE -->
+  <div class="section-label" data-group="neutral">
+    <span class="section-num">06</span>
+    <span class="section-title">Neutral & Typography Scale</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="palette-strip" data-group="neutral">
+    <div class="strip-swatch" style="background:#0E2A2A"><span class="strip-label" style="color:#4a6868">Ink</span></div>
+    <div class="strip-swatch" style="background:#1C3A3A"><span class="strip-label" style="color:#4a8080">Ink Deep</span></div>
+    <div class="strip-swatch" style="background:#4A6868"><span class="strip-label" style="color:#c2dede">Ink Mid</span></div>
+    <div class="strip-swatch" style="background:#7A9898"><span class="strip-label" style="color:#e6f2f2">Ink Soft</span></div>
+    <div class="strip-swatch" style="background:#A8BEBE"><span class="strip-label" style="color:#0e2a2a">Muted</span></div>
+    <div class="strip-swatch" style="background:#E2EDED"><span class="strip-label" style="color:#0e2a2a">Border</span></div>
+    <div class="strip-swatch" style="background:#F5F9F9"><span class="strip-label" style="color:#125252">BG</span></div>
+    <div class="strip-swatch" style="background:#FDFEFE"><span class="strip-label" style="color:#125252">White</span></div>
+  </div>
+
+  <div class="swatch-grid" data-group="neutral">
+    <div class="swatch-card" onclick="copyHex('#0E2A2A')">
+      <div class="swatch-block" style="background:#0E2A2A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink</div>
+        <div class="swatch-hex">#0E2A2A</div>
+        <div class="swatch-rgb">RGB 14 · 42 · 42</div>
+        <span class="usage-tag">Body Text</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#4A6868')">
+      <div class="swatch-block" style="background:#4A6868"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink Mid</div>
+        <div class="swatch-hex">#4A6868</div>
+        <div class="swatch-rgb">RGB 74 · 104 · 104</div>
+        <span class="usage-tag">Subtext</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#7A9898')">
+      <div class="swatch-block" style="background:#7A9898"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink Soft</div>
+        <div class="swatch-hex">#7A9898</div>
+        <div class="swatch-rgb">RGB 122 · 152 · 152</div>
+        <span class="usage-tag">Caption</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#A8BEBE')">
+      <div class="swatch-block" style="background:#A8BEBE"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Muted</div>
+        <div class="swatch-hex">#A8BEBE</div>
+        <div class="swatch-rgb">RGB 168 · 190 · 190</div>
+        <span class="usage-tag">Placeholder</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#E2EDED')">
+      <div class="swatch-block" style="background:#E2EDED; border:1px solid #d0e0e0;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Sand Border</div>
+        <div class="swatch-hex">#E2EDED</div>
+        <div class="swatch-rgb">RGB 226 · 237 · 237</div>
+        <span class="usage-tag">Dividers</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#F5F9F9')">
+      <div class="swatch-block" style="background:#F5F9F9; border:1px solid #e2eded;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Page BG</div>
+        <div class="swatch-hex">#F5F9F9</div>
+        <div class="swatch-rgb">RGB 245 · 249 · 249</div>
+        <span class="usage-tag">Main BG</span>
+      </div>
+    </div>
+    <div class="swatch-card" onclick="copyHex('#FDFEFE')">
+      <div class="swatch-block" style="background:#FDFEFE; border:1px solid #e2eded;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Pure White</div>
+        <div class="swatch-hex">#FDFEFE</div>
+        <div class="swatch-rgb">RGB 253 · 254 · 254</div>
+        <span class="usage-tag">Cards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑦ COLOUR COMBINATIONS -->
+  <div class="section-label">
+    <span class="section-num">07</span>
+    <span class="section-title">Recommended Colour Pairs</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#0C3B3B;">
+        <div>
+          <div class="combo-preview-text" style="color:#E5B04A;">കരം Magazine</div>
+          <span class="combo-preview-sub" style="color:#5EB8B0;">Cover · Headers</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Teal Deep + Gold</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#0C3B3B;"></div>
+          <div class="combo-dot" style="background:#E5B04A;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#FBF0D9;">
+        <div>
+          <div class="combo-preview-text" style="color:#125252;">A hand to hold</div>
+          <span class="combo-preview-sub" style="color:#A3701C;">Poetry Pages</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Gold Pale + Brand</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#FBF0D9; border:1px solid #ddd;"></div>
+          <div class="combo-dot" style="background:#125252;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#3B1A2E;">
+        <div>
+          <div class="combo-preview-text" style="color:#F5D4DE;">ഒരു കവിത</div>
+          <span class="combo-preview-sub" style="color:#E8A0B4;">Night Poetry</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Night Bloom + Petal</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#3B1A2E;"></div>
+          <div class="combo-dot" style="background:#F5D4DE;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#E6F2F2;">
+        <div>
+          <div class="combo-preview-text" style="color:#0E2A2A;">Essay & Story</div>
+          <span class="combo-preview-sub" style="color:#4A6868;">Article Layout</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Pale Teal + Ink</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#E6F2F2; border:1px solid #ddd;"></div>
+          <div class="combo-dot" style="background:#0E2A2A;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#B87A4A;">
+        <div>
+          <div class="combo-preview-text" style="color:#FDFEFE;">Kripa Trust</div>
+          <span class="combo-preview-sub" style="color:#FBF0D9;">Art Spreads</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Kerala Path + White</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#B87A4A;"></div>
+          <div class="combo-dot" style="background:#FDFEFE; border:1px solid #ddd;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-preview" style="background:#F8E8C0;">
+        <div>
+          <div class="combo-preview-text" style="color:#204830;">ഭൂമി · Nature</div>
+          <span class="combo-preview-sub" style="color:#5A8040;">Environment</span>
+        </div>
+      </div>
+      <div class="combo-meta">
+        <span class="combo-label">Parchment + Jungle</span>
+        <div class="combo-dots">
+          <div class="combo-dot" style="background:#F8E8C0; border:1px solid #ddd;"></div>
+          <div class="combo-dot" style="background:#204830;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑧ CSS EXPORT -->
+  <div class="section-label" style="margin-top:52px;">
+    <span class="section-num">08</span>
+    <span class="section-title">CSS Custom Properties — Export</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="export-panel">
+    <button class="copy-all-btn" onclick="copyAll()">Copy All</button>
+    <pre id="cssCode"><span class="comment">/* ── KARAM Magazine · Kripa Charitable Trust ── */</span>
+<span class="comment">/* Brand Colour System v1.0 ── */</span>
+@theme {
+  <span class="comment">/* Brand Teal */</span>
+  <span class="prop">--color-teal-abyss</span>:   <span class="val">#071E1E</span>;
+  <span class="prop">--color-teal-deep</span>:    <span class="val">#0C3B3B</span>;
+  <span class="prop">--color-teal</span>:         <span class="val">#125252</span>;   <span class="comment">/* ★ Primary */</span>
+  <span class="prop">--color-teal-mid</span>:     <span class="val">#1A6E6E</span>;
+  <span class="prop">--color-teal-bright</span>:  <span class="val">#0d9488</span>;
+  <span class="prop">--color-teal-mist</span>:    <span class="val">#5EB8B0</span>;
+  <span class="prop">--color-teal-light</span>:   <span class="val">#C2DEDE</span>;
+  <span class="prop">--color-teal-pale</span>:    <span class="val">#E6F2F2</span>;
+
+  <span class="comment">/* Gold */</span>
+  <span class="prop">--color-amber-dark</span>:   <span class="val">#7A4E10</span>;
+  <span class="prop">--color-ochre</span>:        <span class="val">#A3701C</span>;
+  <span class="prop">--color-gold</span>:         <span class="val">#C8922A</span>;   <span class="comment">/* ★ Accent */</span>
+  <span class="prop">--color-gold-lt</span>:      <span class="val">#E5B04A</span>;
+  <span class="prop">--color-saffron</span>:      <span class="val">#F5CE7A</span>;
+  <span class="prop">--color-honey</span>:        <span class="val">#FAE3A8</span>;
+  <span class="prop">--color-gold-pale</span>:    <span class="val">#FBF0D9</span>;
+
+  <span class="comment">/* Earth & Kerala */</span>
+  <span class="prop">--color-soil</span>:         <span class="val">#2D1B0E</span>;
+  <span class="prop">--color-bark</span>:         <span class="val">#5C3A1E</span>;
+  <span class="prop">--color-terracotta</span>:   <span class="val">#8B5E3C</span>;
+  <span class="prop">--color-kerala-path</span>:  <span class="val">#B87A4A</span>;
+  <span class="prop">--color-sand-dune</span>:    <span class="val">#D4A574</span>;
+  <span class="prop">--color-forest</span>:       <span class="val">#3D5A2E</span>;
+  <span class="prop">--color-leaf</span>:         <span class="val">#5A8040</span>;
+  <span class="prop">--color-grass</span>:        <span class="val">#A8C882</span>;
+
+  <span class="comment">/* Poetry & Emotion */</span>
+  <span class="prop">--color-night-bloom</span>:  <span class="val">#3B1A2E</span>;
+  <span class="prop">--color-dusk-rose</span>:    <span class="val">#6B2D52</span>;
+  <span class="prop">--color-rose</span>:         <span class="val">#C0527A</span>;
+  <span class="prop">--color-petal</span>:        <span class="val">#E8A0B4</span>;
+  <span class="prop">--color-blush</span>:        <span class="val">#F5D4DE</span>;
+  <span class="prop">--color-violet-deep</span>:  <span class="val">#4A2060</span>;
+  <span class="prop">--color-iris</span>:         <span class="val">#9070C0</span>;
+  <span class="prop">--color-lavender</span>:     <span class="val">#D8C8F0</span>;
+
+  <span class="comment">/* Art & Illustration */</span>
+  <span class="prop">--color-vermillion</span>:   <span class="val">#D45A2A</span>;
+  <span class="prop">--color-marigold</span>:     <span class="val">#F0A060</span>;
+  <span class="prop">--color-monsoon</span>:      <span class="val">#2A6090</span>;
+  <span class="prop">--color-sky</span>:          <span class="val">#60A8C8</span>;
+  <span class="prop">--color-paddy</span>:        <span class="val">#E8D080</span>;
+  <span class="prop">--color-kumkum</span>:       <span class="val">#A04840</span>;
+  <span class="prop">--color-jungle</span>:       <span class="val">#204830</span>;
+  <span class="prop">--color-parchment</span>:    <span class="val">#F8E8C0</span>;
+
+  <span class="comment">/* Neutral & Type */</span>
+  <span class="prop">--color-ink</span>:          <span class="val">#0E2A2A</span>;
+  <span class="prop">--color-ink-mid</span>:      <span class="val">#4A6868</span>;
+  <span class="prop">--color-ink-soft</span>:     <span class="val">#7A9898</span>;
+  <span class="prop">--color-ink-muted</span>:    <span class="val">#A8BEBE</span>;
+  <span class="prop">--color-sand</span>:         <span class="val">#E2EDED</span>;
+  <span class="prop">--color-bg</span>:           <span class="val">#F5F9F9</span>;
+  <span class="prop">--color-bg-white</span>:     <span class="val">#FDFEFE</span>;
+  <span class="prop">--color-bg-dark</span>:      <span class="val">#071E1E</span>;
+}</pre>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div id="toast">Copied to clipboard ✓</div>
+
+<script>
+  function copyHex(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = hex + ' copied ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    });
+  }
+
+  function copyAll() {
+    const code = document.getElementById('cssCode').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = 'All CSS variables copied ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    });
+  }
+
+  function filterGroup(btn, group) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section-label, .swatch-grid, .palette-strip').forEach(el => {
+      if (group === 'all') {
+        el.style.display = '';
+      } else {
+        const g = el.getAttribute('data-group');
+        if (!g || g === group) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      }
+    });
+    // always show combo + export
+    document.querySelectorAll('.combo-grid, .export-panel').forEach(el => el.style.display = '');
+  }
+
+  function filterSwatches() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.swatch-card').forEach(card => {
+      const name = card.querySelector('.swatch-name')?.textContent.toLowerCase() || '';
+      const hex = card.querySelector('.swatch-hex')?.textContent.toLowerCase() || '';
+      card.style.display = (name.includes(q) || hex.includes(q)) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
